@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-eliminate-guilt-fear",
+  "should_trigger": [
+    "我好愧疚，我是不是做错了？",
+    "我好怕，不敢迈出这一步。",
+    "我总觉得自己生而有罪，配不上被爱。"
+  ],
+  "should_not_trigger": [
+    "中国的首都是哪座城市？",
+    "怎么用 JavaScript 实现冒泡排序？"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我因为怕失去他才拼命讨好，这到底是爱还是怕？",
+      "should_route_to": "cwg-love-vs-fear"
+    }
+  ]
+}

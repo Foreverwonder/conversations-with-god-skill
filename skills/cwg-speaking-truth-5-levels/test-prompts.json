@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-speaking-truth-5-levels",
+  "should_trigger": [
+    "我不敢说出真相，怕伤人或被 judge。",
+    "隐瞒好累，怎么开始坦诚？",
+    "我想更透明，但不知从哪说起。"
+  ],
+  "should_not_trigger": [
+    "如何用 Python 做数据可视化？",
+    "我失眠严重该吃什么药？"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我总在关系里讨好对方、委屈自己，不敢说出真实想法。",
+      "should_route_to": "cwg-relationship-mirror"
+    }
+  ]
+}

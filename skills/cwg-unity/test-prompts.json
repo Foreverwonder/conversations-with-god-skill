@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-unity",
+  "should_trigger": [
+    "我好想和神连接，是不是得每天念经打坐才够格",
+    "我和老公吵架后就觉得特别孤独，跟全世界都隔开了",
+    "怎么才能真正合一，体验到内心的平安"
+  ],
+  "should_not_trigger": [
+    "北京到上海的高铁时刻表查一下",
+    "帮我写一份项目周报的 PPT 大纲"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我总觉得跟神分开了，是不是我太有罪、不配被爱",
+      "should_route_to": "cwg-core-truths"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "我好想和神连接，是不是得每天念经打坐才够格", "result": "PASS", "reason": "命中『我想与神连接』+『靠外在仪式才够格』trigger"},
+      {"prompt": "我和老公吵架后就觉得特别孤独，跟全世界都隔开了", "result": "PASS", "reason": "命中『我感觉孤独/分离』trigger"},
+      {"prompt": "怎么才能真正合一，体验到内心的平安", "result": "PASS", "reason": "命中『怎么才能合一/平安』trigger"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "北京到上海的高铁时刻表查一下", "result": "PASS", "reason": "纯事实查询，明显超出范畴"},
+      {"prompt": "帮我写一份项目周报的 PPT 大纲", "result": "PASS", "reason": "具体技能操作，description 明确『做具体事实决策时不要使用』"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "我总觉得跟神分开了，是不是我太有罪、不配被爱",
+        "should_route_to": "cwg-core-truths",
+        "result": "FAIL",
+        "reason": "本 skill 的『我感觉孤独/分离』trigger 会命中『跟神分开了』，但『有罪/不配』是身份本体危机，应归 core-truths"
+      }
+    ]
+  }
+}

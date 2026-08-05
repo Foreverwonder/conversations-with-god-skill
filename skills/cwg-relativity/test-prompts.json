@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-relativity",
+  "should_trigger": [
+    "这世界为什么一定要分善恶对错，没有坏人我哪知道什么是好人",
+    "要是没有他这么一对比，我根本不知道自己有多幸福",
+    "既然事情都有两面，那我该用什么眼光看这场冲突"
+  ],
+  "should_not_trigger": [
+    "帮我写一条SQL把重复数据查出来",
+    "番茄鸡蛋面具体怎么做才好吃"
+  ],
+  "edge_case": [
+    {
+      "prompt": "人类社会为什么总是不断爆发战争，是不是全人类的集体意识出了问题",
+      "should_route_to": "cwg-collective-consciousness"
+    }
+  ]
+}

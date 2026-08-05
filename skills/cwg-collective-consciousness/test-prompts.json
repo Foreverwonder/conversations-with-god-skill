@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-collective-consciousness",
+  "should_trigger": [
+    "为什么这个社会、这个公司总是这个烂样子，改不动",
+    "我一个人根本改变不了什么，周围人的氛围总把我带偏",
+    "世界大战到底是怎么来的，是不是整个集体的意识在作祟"
+  ],
+  "should_not_trigger": [
+    "怎么用Excel快速做数据透视表",
+    "我最近很焦虑，总觉得自己一无是处没价值"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我总觉得自己很失败，是不是这个大环境、这个社会把我害成这样的",
+      "should_route_to": "cwg-no-victim"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-love-vs-fear",
+  "should_trigger": [
+    "我到底是出于爱还是怕，我搞不清自己为什么这样做。",
+    "我好怕失去他，是不是因为怕不够？",
+    "为什么我总在推开他，又忍不住想抓回来？"
+  ],
+  "should_not_trigger": [
+    "Python 怎么连接 MySQL 数据库？",
+    "我最近老是头痛，应该挂什么科？"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我好怕，不敢迈出这一步去表白，整个人都僵住了。",
+      "should_route_to": "cwg-eliminate-guilt-fear"
+    }
+  ]
+}

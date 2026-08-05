@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-thoughts-create",
+  "should_trigger": [
+    "为什么我越怕失业，失业就越发生，我是不是在吸引坏事",
+    "我天天对自己说『我是个自信的人』，这真的能改变现实吗",
+    "我的念头会不会真的变成现实啊"
+  ],
+  "should_not_trigger": [
+    "用 Java 写个二叉树遍历",
+    "昨晚我邻居吵架了，是不是他的问题导致我失眠"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我求神给我一份好工作，为什么祈祷一直没应验",
+      "should_route_to": "cwg-gratitude-intention"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "为什么我越怕失业，失业就越发生，我是不是在吸引坏事", "result": "PASS", "reason": "命中『为什么越怕越发生/我总是吸引到…』trigger"},
+      {"prompt": "我天天对自己说『我是个自信的人』，这真的能改变现实吗", "result": "PASS", "reason": "命中『我是个…的人/念头能改变现实吗』trigger"},
+      {"prompt": "我的念头会不会真的变成现实啊", "result": "PASS", "reason": "命中『念头能改变现实吗』trigger"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "用 Java 写个二叉树遍历", "result": "PASS", "reason": "编程问题，description 明确排除纯事实查询/逻辑题"},
+      {"prompt": "昨晚我邻居吵架了，是不是他的问题导致我失眠", "result": "PASS", "reason": "对外部事件追责，description 明确『不适用于对外部事件追责』"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "我求神给我一份好工作，为什么祈祷一直没应验",
+        "should_route_to": "cwg-gratitude-intention",
+        "result": "PASS",
+        "reason": "本 skill 的 trigger 列表不含『祈祷/求神』字样（那是 gratitude-intention 的专属 trigger），边界清晰，不会误抢；虽 A1 案例提及祈祷，但 trigger 信号未覆盖，路由正确"
+      }
+    ]
+  }
+}

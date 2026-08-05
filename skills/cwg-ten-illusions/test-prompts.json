@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-ten-illusions",
+  "should_trigger": [
+    "我必须赚够钱、证明自己成功才配被爱",
+    "我这次又搞砸了，神是不是要惩罚我、我会下地狱",
+    "有些人就是天生比我高级，我低人一等"
+  ],
+  "should_not_trigger": [
+    "帮我查一下明朝具体是哪一年建立的",
+    "我账户只剩两千，这个月怎么精打细算还房贷"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我总觉得自己不够好，是不是因为我有罪、跟神分开了",
+      "should_route_to": "cwg-core-truths"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "我必须赚够钱、证明自己成功才配被爱", "result": "PASS", "reason": "命中『我必须…才配』trigger（资格幻觉）"},
+      {"prompt": "我这次又搞砸了，神是不是要惩罚我、我会下地狱", "result": "PASS", "reason": "命中『我失败了/神会惩罚我/下地狱』trigger"},
+      {"prompt": "有些人就是天生比我高级，我低人一等", "result": "PASS", "reason": "命中『有些人高人一等』trigger（等级幻觉）"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "帮我查一下明朝具体是哪一年建立的", "result": "PASS", "reason": "纯事实查询，超出范畴"},
+      {"prompt": "我账户只剩两千，这个月怎么精打细算还房贷", "result": "PASS", "reason": "现实财务风险评估，description 明确『做现实风险评估（财务）时不要使用』"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "我总觉得自己不够好，是不是因为我有罪、跟神分开了",
+        "should_route_to": "cwg-core-truths",
+        "result": "FAIL",
+        "reason": "『不够好』也是本 skill 的 trigger 词，易抢答；但该句核心是身份/与神分离的本体真相，应归 cwg-core-truths"
+      }
+    ]
+  }
+}

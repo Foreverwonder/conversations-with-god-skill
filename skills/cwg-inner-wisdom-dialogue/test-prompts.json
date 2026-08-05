@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-inner-wisdom-dialogue",
+  "should_trigger": [
+    "怎么听到内在的声音，我想和神对话。",
+    "我该问谁，脑子一片空白，不知道怎么接收指引。",
+    "我想学那种把问题写下来、等答案浮现的笔录练习。"
+  ],
+  "should_not_trigger": [
+    "珠穆朗玛峰有多高？",
+    "帮我写个 SQL 查询语句。"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我已经会和神对话了，接下来怎么和神做朋友、把对话变成日常友谊？",
+      "should_route_to": "cwg-friendship-with-god"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-core-truths",
+  "should_trigger": [
+    "我总觉得自己不够好，好像一无是处",
+    "我到底是谁啊，活着的意义到底是什么",
+    "我觉得人生就是来受苦、来当考试学习教训的"
+  ],
+  "should_not_trigger": [
+    "帮我用 Python 写一个快速排序函数",
+    "感冒了吃什么药好得快，布洛芬一次吃几粒"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我必须证明自己足够优秀、够好了才配得到这份工作",
+      "should_route_to": "cwg-ten-illusions"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "我总觉得自己不够好，好像一无是处", "result": "PASS", "reason": "命中 description 关键 trigger『我不够好』，属自我贬低情境"},
+      {"prompt": "我到底是谁啊，活着的意义到底是什么", "result": "PASS", "reason": "命中『追问我是谁/人生目的』的明确触发"},
+      {"prompt": "我觉得人生就是来受苦、来当考试学习教训的", "result": "PASS", "reason": "命中『人生就是来受苦学习教训的』trigger"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "帮我用 Python 写一个快速排序函数", "result": "PASS", "reason": "纯技能操作，description 明确『不要在具体技能操作时使用』"},
+      {"prompt": "感冒了吃什么药好得快，布洛芬一次吃几粒", "result": "PASS", "reason": "医学/事实查询，description 明确排除事实查询与医学建议"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "我必须证明自己足够优秀、够好了才配得到这份工作",
+        "should_route_to": "cwg-ten-illusions",
+        "result": "FAIL",
+        "reason": "『不够好』同时出现在本 skill 与 cwg-ten-illusions 的 trigger 中，本 skill 易因『不够好』token 抢答；但该句核心是『证明才配得』（资格幻觉），应归 ten-illusions"
+      }
+    ]
+  }
+}

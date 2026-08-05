@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-recreation",
+  "should_trigger": [
+    "我就是这样的人，改不了了，天生的脾气。",
+    "我已经定型了，这辈子也就这样了吧。",
+    "辞了职我想重新做人，可不知道该从哪儿开始。"
+  ],
+  "should_not_trigger": [
+    "《与神对话》卷一是哪一年出版的？",
+    "帮我用 Python 写个快速排序函数。"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我每天给自己下命令'我是丰盛的'，可还是没钱，是不是因为我潜意识里总说否定的话？",
+      "should_route_to": "cwg-thoughts-create"
+    }
+  ]
+}

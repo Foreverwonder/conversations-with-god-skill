@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-unconditional-love",
+  "should_trigger": [
+    "我该怎么无条件去爱一个人，哪怕他总是伤害我",
+    "我发现自己爱孩子都带着条件，听话才爱他，怎么摆脱这种旧模式",
+    "面对伤害我的人，我到底该不该原谅，现在爱会怎么做"
+  ],
+  "should_not_trigger": [
+    "帮我用Python写个爬取网页标题的脚本",
+    "我嗓子发炎低烧，吃什么药好得快"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我面对这段关系，到底该感到害怕还是去爱，心里全是恐惧",
+      "should_route_to": "cwg-love-vs-fear"
+    }
+  ]
+}

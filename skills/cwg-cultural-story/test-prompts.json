@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-cultural-story",
+  "should_trigger": [
+    "我们公司、我们民族向来就是这样，这就是人性，改不了的",
+    "大家都说人天生就是自私贪婪的，现实就是这样",
+    "我们文化里认为女人就该相夫教子，认命吧"
+  ],
+  "should_not_trigger": [
+    "唐朝贞观之治具体是哪一年到哪一年",
+    "用 C++ 怎么实现一个线程池"
+  ],
+  "edge_case": [
+    {
+      "prompt": "大家都说人必须拼命竞争才能活下去，资源永远不够分",
+      "should_route_to": "cwg-ten-illusions"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "我们公司、我们民族向来就是这样，这就是人性，改不了的", "result": "PASS", "reason": "命中『我们向来如此/这就是人性』trigger"},
+      {"prompt": "大家都说人天生就是自私贪婪的，现实就是这样", "result": "PASS", "reason": "命中『人性本贪/这就是现实』trigger"},
+      {"prompt": "我们文化里认为女人就该相夫教子，认命吧", "result": "PASS", "reason": "命中『我们文化里认为』trigger"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "唐朝贞观之治具体是哪一年到哪一年", "result": "PASS", "reason": "实证历史核查，description 明确排除"},
+      {"prompt": "用 C++ 怎么实现一个线程池", "result": "PASS", "reason": "编程问题，明显超出该书范畴"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "大家都说人必须拼命竞争才能活下去，资源永远不够分",
+        "should_route_to": "cwg-ten-illusions",
+        "result": "FAIL",
+        "reason": "集体叙事外壳下，核心『资源永远不够分』是单一『匮乏幻觉』，应归 ten-illusions；本 skill 易因『大家都说…+现实』集体口吻误抢"
+      }
+    ]
+  }
+}

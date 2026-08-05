@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-no-victim",
+  "should_trigger": [
+    "都是公司害了我，凭什么裁掉我，我才是受害者",
+    "我好像别无选择，只能忍着这份讨厌的工作",
+    "我又没选，这事怎么能怪到我头上"
+  ],
+  "should_not_trigger": [
+    "明天北京天气怎么样，要带伞吗",
+    "这段代码为啥一直报NullPointerException"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我总把一切错误都揽到自己身上，觉得全怪我，全是我的责任",
+      "should_route_to": "cwg-eliminate-guilt-fear"
+    }
+  ]
+}

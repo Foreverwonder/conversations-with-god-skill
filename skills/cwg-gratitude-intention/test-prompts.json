@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-gratitude-intention",
+  "should_trigger": [
+    "我天天求神给我个好对象，可为什么祈祷总是不应验",
+    "怎么设定意念/许愿才真的有效，而不是向宇宙讨东西",
+    "我想要升职但一直得不到，该怎么想才对"
+  ],
+  "should_not_trigger": [
+    "帮我写一封感谢客户的邮件，表达谢意",
+    "用 Excel 给我做个季度 OKR 跟踪表"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我越怕找不到对象，结果越真的找不到，为什么我总吸引糟事",
+      "should_route_to": "cwg-thoughts-create"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "我天天求神给我个好对象，可为什么祈祷总是不应验", "result": "PASS", "reason": "命中『为什么祈祷没应验/求神给我』trigger"},
+      {"prompt": "怎么设定意念/许愿才真的有效，而不是向宇宙讨东西", "result": "PASS", "reason": "命中『怎么设定意图才有效』trigger"},
+      {"prompt": "我想要升职但一直得不到，该怎么想才对", "result": "PASS", "reason": "命中『想要 X 但总得不到』trigger"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "帮我写一封感谢客户的邮件，表达谢意", "result": "PASS", "reason": "单纯礼貌致谢，description 明确排除"},
+      {"prompt": "用 Excel 给我做个季度 OKR 跟踪表", "result": "PASS", "reason": "纯目标管理工具 OKR，description 明确排除"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "我越怕找不到对象，结果越真的找不到，为什么我总吸引糟事",
+        "should_route_to": "cwg-thoughts-create",
+        "result": "FAIL",
+        "reason": "『想要 X 但总得不到/总吸引糟事』易触发本 skill，但核心机制是『越怕越发生』的思维创造（thoughts-create）；两 skill 在『吸引不想要结果』上边界模糊"
+      }
+    ]
+  }
+}

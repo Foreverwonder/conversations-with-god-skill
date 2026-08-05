@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-friendship-with-god",
+  "should_trigger": [
+    "我想和神做朋友，怎样和神建立可运作的关系？",
+    "神最想要的难道不是被敬拜吗？怎么'利用'神？",
+    "对话之后然后呢，七大步骤怎么用？"
+  ],
+  "should_not_trigger": [
+    "我想按传统仪式敬拜神，不要谈什么友谊。",
+    "怎么跟客户搞好关系、把业务拉起来？"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我想跟神对话，就是写问题等答案那种练习，具体怎么做？",
+      "should_route_to": "cwg-inner-wisdom-dialogue"
+    }
+  ]
+}

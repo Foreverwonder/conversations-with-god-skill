@@ -1,0 +1,11 @@
+# 忽略 IDE / 系统 / 临时文件
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# 忽略打包产物（如需分发 zip 可手动 add）
+*.zip

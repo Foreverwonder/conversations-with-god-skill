@@ -1,0 +1,18 @@
+{
+  "skill": "cwg-relationship-mirror",
+  "should_trigger": [
+    "我总在讨好 TA，委屈自己成全这段关系。",
+    "为了关系我放弃了自我，谈恋爱反而变小了。",
+    "以自我为中心是不是太自私了？关系到底是为了什么？"
+  ],
+  "should_not_trigger": [
+    "怎么管理好一个十人的下属团队？",
+    "怎么安排部门每周的会议排期？"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我在亲密关系里不敢说出真实想法，总在隐瞒，是不是因为我怕失去他？",
+      "should_route_to": "cwg-speaking-truth-5-levels"
+    }
+  ]
+}

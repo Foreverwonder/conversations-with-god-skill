@@ -1,0 +1,37 @@
+{
+  "skill": "cwg-be-do-have",
+  "should_trigger": [
+    "等我有钱了、有时间了我就能去旅行享受生活了",
+    "我终于升职买房了，可为什么还是觉得空虚无助",
+    "条件还不成熟，等我准备好了才能开始做这件事"
+  ],
+  "should_not_trigger": [
+    "帮我做个三个月减肥计划表，按周排期",
+    "我欠了二十万信用卡，怎么规划还款最划算"
+  ],
+  "edge_case": [
+    {
+      "prompt": "我决定先进入『已经拥有爱情』的感恩状态，从这种状态出发去生活，爱情就会来",
+      "should_route_to": "cwg-gratitude-intention"
+    }
+  ],
+  "verdict": {
+    "should_trigger": [
+      {"prompt": "等我有钱了、有时间了我就能去旅行享受生活了", "result": "PASS", "reason": "命中『等我有…就』trigger"},
+      {"prompt": "我终于升职买房了，可为什么还是觉得空虚无助", "result": "PASS", "reason": "命中『为什么得到了还是空虚』trigger"},
+      {"prompt": "条件还不成熟，等我准备好了才能开始做这件事", "result": "PASS", "reason": "命中『条件不成熟，做不了』trigger"}
+    ],
+    "should_not_trigger": [
+      {"prompt": "帮我做个三个月减肥计划表，按周排期", "result": "PASS", "reason": "纯时间管理/排期优化，description 明确排除"},
+      {"prompt": "我欠了二十万信用卡，怎么规划还款最划算", "result": "PASS", "reason": "客观资源短缺的现实规划，description 明确排除"}
+    ],
+    "edge_case": [
+      {
+        "prompt": "我决定先进入『已经拥有爱情』的感恩状态，从这种状态出发去生活，爱情就会来",
+        "should_route_to": "cwg-gratitude-intention",
+        "result": "PASS",
+        "reason": "本 skill trigger 列表（等我有/先赚钱/拥有X才能做Y/得到还是空虚）均未命中；『预先感恩/已拥有』是 gratitude-intention 专属信号，本 skill 正确 abstain"
+      }
+    ]
+  }
+}
