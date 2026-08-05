@@ -61,6 +61,11 @@
 
 ---
 
+## 查询模式
+
+- **`cwg-query`** — 全书查询入口：当用户提出任意主题、要求"去《与神对话》里找答案"时，在 reference/ 全量提取库中检索该主题，按卷汇总各处说法并标注行号。
+  - 来源：全书（跨卷检索）｜ 与 cwg-* 子 skill 的区别：子 skill 是"应用方法论"，本 skill 是"检索书中说法"。
+
 ## 关系总览（Zettelkasten）
 
 基础：`cwg-core-truths` 支撑全部；`cwg-ten-illusions`→`cwg-cultural-story`→`cwg-unity` 构成"看穿幻觉→改写故事→经验合一"主线。

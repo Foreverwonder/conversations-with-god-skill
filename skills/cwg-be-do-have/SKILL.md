@@ -2,6 +2,7 @@
 
 name: cwg-be-do-have
 description: |
+  【来源开关】仅在用户明确引用《与神对话》或请求用本书理念/方法回答问题时才激活；未提及本书的日常普通问题一律不触发。
   当用户说"等我有了钱/时间/对象，我就能快乐/行动"、或把幸福当作某个未来成果的奖赏、或困惑"为什么得到了还是不快乐"时调用。不适用于：纯时间管理/排期优化、对客观资源短缺的现实规划（书谈的是存在状态与创造次序，不否认现实约束，但主张先处于状态而非等拥有）。关键 trigger 信号（中英双写）："等我有……就 / once I have… then I'll…"、"先赚钱再享受 / get rich then enjoy"、"拥有 X 才能做 Y / I need X before I can be Y"、"为什么得到了还是空虚 / why am I empty after getting it"。
 source_book: 《与神对话（全五卷）｜尼尔·唐纳德·沃尔什》
 source_chapter: 卷三·第一章（行 10613–10629）

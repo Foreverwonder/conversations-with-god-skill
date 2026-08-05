@@ -8,7 +8,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-EF9421)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-20-7F77DD)](INDEX.md)
+[![Skills](https://img.shields.io/badge/Skills-21-7F77DD)](INDEX.md)
 [![Language](https://img.shields.io/badge/Language-中文-brightgreen)](README.md)
 
 </div>
@@ -17,7 +17,7 @@
 
 ## 这是什么？
 
-这是用 **cangjie-skill 蒸馏流水线**，把《与神对话》全五卷（《与神对话》1–3 卷 + 《与神为友》+ 《与神合一》，尼尔·唐纳德·沃尔什 著）蒸馏成的 **20 个可执行 skill** 知识包。
+这是用 **cangjie-skill 蒸馏流水线**，把《与神对话》全五卷（《与神对话》1–3 卷 + 《与神为友》+ 《与神合一》，尼尔·唐纳德·沃尔什 著）蒸馏成的 **21 个可执行 skill** 知识包（20 个方法论 + 1 个全书查询入口）。
 
 它让 AI 助手能够直接运用书中的方法论来帮助你——比如用"爱 vs 怕"框架帮你做决策、帮你识别"十大幻觉"、用"状态-行动-拥有"重构你的行动次序。
 
@@ -33,7 +33,7 @@
 
 ### 安装（30 秒）
 
-将 `skills/` 下的 **20 个目录** 复制到你的 skill 目录：
+将 `skills/` 下的 **21 个目录** 复制到你的 skill 目录：
 
 | 平台 | 目标目录 |
 |---|---|
@@ -46,6 +46,17 @@
 
 ### 使用示例
 
+有两种使用方式：
+
+**模式 A · 查询模式**（你提出任意问题，让 agent 去《与神对话》里找答案）：
+
+> "《与神对话》怎么看中医？"
+> "把书中所有关于死亡的说法找出来"
+> "这本书对战争是什么态度？"
+> → 触发 `cwg-query`，全书检索，**按卷汇总各处说法**，标注行号
+
+**模式 B · 方法模式**（用书中方法论解决具体问题）：
+
 直接对你的 agent 说：
 
 | 你说 | 触发的 skill |
@@ -56,6 +67,7 @@
 | "我就是这样的人，改不了了" | `cwg-recreation` |
 | "我怎么才能无条件地爱一个人" | `cwg-unconditional-love` |
 | "为什么世界有这么多苦难，神不管吗" | `cwg-afterlife` / `cwg-no-victim` |
+| "《与神对话》怎么看中医？" | `cwg-query`（全书检索·按卷汇总） |
 
 ---
 
@@ -66,7 +78,8 @@ conversations-with-god-skill/
 ├── README.md                 # 本文件
 ├── NOTICE.md                 # 版权与使用声明
 ├── LICENSE                   # CC BY-NC 4.0（见 NOTICE 说明）
-├── skills/                   # ★ 20 个 skill（安装时复制这一层）
+├── skills/                   # ★ 21 个 skill（安装时复制这一层）
+│   ├── cwg-query/                 全书查询：问"书怎么看 X"，按卷汇总各处说法
 │   ├── cwg-core-truths/          基础本体论：你是神的一部分、我们是一体
 │   ├── cwg-ten-illusions/        十大幻觉识别与化解
 │   ├── cwg-cultural-story/       文化故事重构
@@ -102,10 +115,11 @@ conversations-with-god-skill/
 
 ---
 
-## 20 个 skill 一览
+## 21 个 skill 一览
 
 | 分组 | skill | 一句话 |
 |---|---|---|
+| 查询 | `cwg-query` | 问"书怎么看 X"，全书检索、按卷汇总各处说法 |
 | 基础本体论 | `cwg-core-truths` | 你是神的一部分、我们是一体、任务是忆起 |
 | 基础本体论 | `cwg-ten-illusions` | 识别并化解"需求/失败/分离…"十大幻觉 |
 | 基础本体论 | `cwg-cultural-story` | 识别并改写世代相传的集体叙事 |

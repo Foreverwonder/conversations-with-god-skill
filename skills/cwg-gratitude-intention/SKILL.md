@@ -2,6 +2,7 @@
 
 name: cwg-gratitude-intention
 description: |
+  【来源开关】仅在用户明确引用《与神对话》或请求用本书理念/方法回答问题时才激活；未提及本书的日常普通问题一律不触发。
   当用户在祈求/许愿/设定意图、或困惑"为什么我的祈祷没用"、或把祈祷当成向神讨要东西时调用。不适用于：单纯的礼貌致谢（事后感谢不在本 skill 范围）、纯目标管理工具（OKR 等，本 skill 谈的是宣告式意图的创造机制）。关键 trigger 信号（中英双写）："为什么祈祷没应验 / why isn't my prayer answered"、"求神给我…… / please let me have…"、"怎么设定意图才有效 / how to set intention"、"想要 X 但总得不到 / I want X but never get it"
   不调用：若只是'怕→吸引糟事'的创造机制讨论而无祈祷/许愿/意图设定语境，交 cwg-thoughts-create。
 source_book: 《与神对话（全五卷）｜尼尔·唐纳德·沃尔什》

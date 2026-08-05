@@ -2,6 +2,7 @@
 
 name: cwg-relativity
 description: |
+  【来源开关】仅在用户明确引用《与神对话》或请求用本书理念/方法回答问题时才激活；未提及本书的日常普通问题一律不触发。
   当用户陷入"非黑即白""好 vs 坏""他 vs 我"的二元冲突，或想理解为何对立面看似不可调和时使用。不适用于：需要为具体行为做伦理裁断的场景（书本身反对审判，见 cwg-no-victim）。关键 trigger 信号："事情都有两面" / "没有对比就没有X" / "对立统一" / "为什么会有善恶" / relativity / yin-yang。
   不调用：若讨论宏观社会/历史冲突（战争、制度）的集体成因，交 cwg-collective-consciousness；若问时间/重生，交 cwg-time-is-illusion。
 source_book: 《与神对话（全五卷）｜尼尔·唐纳德·沃尔什》
