@@ -4,12 +4,14 @@
 
 **Conversations with God — 20-skill distillation pack**
 
-将《与神对话》全五卷蒸馏为 20 个可执行 AI skill 的知识包
+将《与神对话》全五卷蒸馏为 21 个可执行 AI skill 的知识包（20 个方法论 + 1 个全书查询入口）
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/Foreverwonder/conversations-with-god-skill)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-EF9421)](LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-21-7F77DD)](INDEX.md)
 [![Language](https://img.shields.io/badge/Language-中文-brightgreen)](README.md)
+
+**把一本 2000 页的灵性哲学巨著，蒸馏成 21 个可调用的方法论工具。**
 
 </div>
 
@@ -26,6 +28,39 @@
 1. **不删减、不过滤**：书中内容全量保留（`reference/` 含 1294 条原则、848 个案例的完整提取）。
 2. **忠实原著**：只转述书中原意，引用均标注卷/行号，可溯源。
 3. **不加外部评判**：各 skill 明确注明"不添加外部批判"；书自身的立场见 `docs/DIGEST.md` 第 7 节。
+
+---
+
+## 这个包的工程亮点（给 Agent 开发者看）
+
+### 1. 21 个 skill 不是散装，是一张方法网络
+
+skill 之间通过 `related_skills`（depends-on / contrasts-with / composes-with）互相关联：
+
+- `cwg-love-vs-fear`（爱/怕决策过滤器）→ 依赖 `cwg-core-truths`（本体论基础）
+- `cwg-ten-illusions`（十大幻觉）→ 与 `cwg-recreation`（再创造）构成"识别→重塑"闭环
+- `cwg-no-victim`（没有受害者）→ 与 `cwg-cultural-story`（文化叙事）对比使用
+
+**为什么重要**：单 skill 容易在边界问题上答偏，有依赖关系网的 skill 体系能把问题自动路由到最合适的那个。
+
+### 2. 每个 skill 都带测试用例
+
+每个 skill 目录含 `test-prompts.json`，内置**诱饵题**（容易误触发的边界场景），用来验证：
+
+- 触发是否准确（该触发时触发、不该触发时不触发）
+- 边界问题是否被正确转交邻 skill
+- 输出是否符合"忠实原著、不评判"约束
+
+```
+示例（cwg-love-vs-fear 的测试）：
+- 正常触发： "帮我用爱/怕框架分析这个决策"
+- 边界转移： "为什么我总觉得我不够好" → 应转 cwg-ten-illusions
+- 拒绝场景： 涉及具体医疗/法律建议 → 应明确拒绝并转介
+```
+
+### 3. 全链路可追溯
+
+`reference/` 里的 1294 条原则、848 个案例都标注了**卷/行号**，任何结论都能溯源到原文。这不是"AI 自由发挥"，是"有据可查"。
 
 ---
 
@@ -140,8 +175,6 @@ conversations-with-god-skill/
 | 集体与宇宙 | `cwg-time-is-illusion` | 时间非实在，一切并存于此时 |
 | 集体与宇宙 | `cwg-no-victim` | 没有受害者，只有创造者 |
 | 集体与宇宙 | `cwg-afterlife` | 死后自由意志延续，地狱只是经验 |
-
-skill 之间通过 `related_skills`（depends-on / contrasts-with / composes-with）互相关联，构成一张方法网络；调用时按 description 的 trigger 信号路由，边界情况自动转交邻 skill。
 
 ---
 
